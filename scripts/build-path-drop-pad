@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="/Users/max/Documents/Code/path-drop"
+dist="$root/dist"
+app_name="PathDropPad.app"
+app_dir="$dist/$app_name"
+binary_name="PathDropPad"
+binary_dir="$app_dir/Contents/MacOS"
+resources_dir="$app_dir/Contents/Resources"
+plist_path="$app_dir/Contents/Info.plist"
+install_root="$HOME/Applications"
+install_app=true
+github_repository="${PDP_GITHUB_REPOSITORY:-z9t/path-drop}"
+update_feed_url="${PDP_UPDATE_FEED_URL:-https://api.github.com/repos/$github_repository/releases/latest}"
+version="${PDP_VERSION:-}"
+build="${PDP_BUILD:-}"
+
+while [[ $# -gt 0 ]]; do
+	case "$1" in
+		--system-applications)
+			install_root="/Applications"
+			shift
+			;;
+		--install-root)
+			install_root="$2"
+			shift 2
+			;;
+		--no-install)
+			install_app=false
+			shift
+			;;
+		*)
+			printf 'Unknown option: %s\n' "$1" >&2
+			exit 64
+			;;
+	esac
+done
+
+target_app="$install_root/$app_name"
+
+rm -rf "$app_dir"
+mkdir -p "$binary_dir" "$resources_dir"
+
+swiftc \
+  -parse-as-library \
+  -target arm64-apple-macosx13.0 \
+  -framework AppKit \
+  -framework CryptoKit \
+  -framework SwiftUI \
+  -framework UniformTypeIdentifiers \
+  "$root"/Sources/*.swift \
+  -o "$binary_dir/$binary_name"
+
+cp "$root/Info.plist" "$plist_path"
+if [[ -n "$version" ]]; then
+	plutil -replace CFBundleShortVersionString -string "$version" "$plist_path"
+fi
+if [[ -n "$build" ]]; then
+	plutil -replace CFBundleVersion -string "$build" "$plist_path"
+fi
+plutil -replace PathDropPadUpdateFeedURL -string "$update_feed_url" "$plist_path"
+codesign --force --deep --sign - "$app_dir" >/dev/null
+
+if [[ "$install_app" == true ]]; then
+	mkdir -p "$install_root"
+	rm -rf "$target_app"
+	cp -R "$app_dir" "$target_app"
+	printf 'Installed %s\n' "$target_app"
+else
+	printf 'Built %s\n' "$app_dir"
+fi

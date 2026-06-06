@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="/Users/max/Documents/Code/path-drop"
+release_dir="$root/release"
+plist_path="$root/dist/PathDropPad.app/Contents/Info.plist"
+
+"$root/scripts/build-path-drop-pad" --no-install
+
+version="$(plutil -extract CFBundleShortVersionString raw "$plist_path")"
+asset_name="PathDropPad.app.zip"
+asset_path="$release_dir/$asset_name"
+versioned_asset_path="$release_dir/PathDropPad-v$version-macos-arm64.zip"
+
+rm -rf "$release_dir"
+mkdir -p "$release_dir"
+
+(
+	cd "$root/dist"
+	ditto -c -k --keepParent PathDropPad.app "$asset_path"
+)
+
+cp "$asset_path" "$versioned_asset_path"
+shasum -a 256 "$asset_path" > "$asset_path.sha256"
+shasum -a 256 "$versioned_asset_path" > "$versioned_asset_path.sha256"
+
+printf 'Packaged %s\n' "$asset_path"
+printf 'Packaged %s\n' "$versioned_asset_path"

@@ -1,0 +1,5 @@
+.DS_Store
+dist/
+release/
+*.xcuserstate
+*.swp

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="/Users/max/Documents/Code/path-drop"
+app="$root/dist/PathDropPad.app"
+zip_path="$root/release/PathDropPad.app.zip"
+scratch="$root/dist/smoke"
+
+"$root/scripts/package-release"
+
+plutil -lint "$app/Contents/Info.plist"
+codesign --verify --deep --strict "$app"
+test -x "$app/Contents/MacOS/PathDropPad"
+
+rm -rf "$scratch"
+mkdir -p "$scratch"
+ditto -x -k "$zip_path" "$scratch"
+test -x "$scratch/PathDropPad.app/Contents/MacOS/PathDropPad"
+
+rm -rf "$scratch"
+printf 'Smoke test passed\n'

@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Package app
+        env:
+          PDP_GITHUB_REPOSITORY: ${{ github.repository }}
+        run: ./scripts/package-release
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            release/PathDropPad.app.zip \
+            release/PathDropPad.app.zip.sha256 \
+            release/PathDropPad-v*-macos-arm64.zip \
+            release/PathDropPad-v*-macos-arm64.zip.sha256 \
+            --title "$GITHUB_REF_NAME" \
+            --notes "PathDropPad $GITHUB_REF_NAME"
