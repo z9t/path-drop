@@ -84,16 +84,16 @@ git init
 git add .
 git commit -m "Prepare PathDropPad release"
 gh repo create z9t/path-drop --source . --public --push
-git tag v0.2.0
-git push origin v0.2.0
+git tag v0.2.1
+git push origin v0.2.1
 ```
 
 Pushing the tag creates a GitHub release containing:
 
 - `PathDropPad.app.zip`
 - `PathDropPad.app.zip.sha256`
-- `PathDropPad-v0.2.0-macos-arm64.zip`
-- `PathDropPad-v0.2.0-macos-arm64.zip.sha256`
+- `PathDropPad-v0.2.1-macos-arm64.zip`
+- `PathDropPad-v0.2.1-macos-arm64.zip.sha256`
 
 Local release packaging:
 

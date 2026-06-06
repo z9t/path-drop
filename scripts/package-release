@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-root="/Users/max/Documents/Code/path-drop"
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+root="$(cd "$script_dir/.." && pwd)"
 release_dir="$root/release"
 plist_path="$root/dist/PathDropPad.app/Contents/Info.plist"
 
-"$root/scripts/build-path-drop-pad" --no-install
+"$script_dir/build-path-drop-pad" --no-install
 
 version="$(plutil -extract CFBundleShortVersionString raw "$plist_path")"
 asset_name="PathDropPad.app.zip"

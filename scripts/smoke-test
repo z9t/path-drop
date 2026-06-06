@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-root="/Users/max/Documents/Code/path-drop"
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+root="$(cd "$script_dir/.." && pwd)"
 app="$root/dist/PathDropPad.app"
 zip_path="$root/release/PathDropPad.app.zip"
 scratch="$root/dist/smoke"
 
-"$root/scripts/package-release"
+"$script_dir/package-release"
 
 plutil -lint "$app/Contents/Info.plist"
 codesign --verify --deep --strict "$app"
