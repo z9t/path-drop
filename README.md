@@ -20,6 +20,57 @@ Small macOS menu bar utility for collecting Finder paths, browser links, and sho
 - creates a new Apple Note containing the combined draft
 - supports reference tokens like `[[1]]` in draft text, which export as numbered references
 
+## Install from GitHub
+
+Download the latest release:
+
+https://github.com/z9t/path-drop/releases/latest
+
+Use the `PathDropPad.app.zip` asset, unzip it, and move `PathDropPad.app` to `~/Applications` or `/Applications`.
+
+## Run
+
+After installing:
+
+```bash
+open ~/Applications/PathDropPad.app
+```
+
+If you installed it system-wide:
+
+```bash
+open /Applications/PathDropPad.app
+```
+
+PathDropPad runs as a menu bar app. Click the menu bar icon to open the compact panel. Right-click the icon for the context menu, including `Open Studio` and `Quit Path Drop Pad`.
+
+## Usage
+
+1. Open PathDropPad from `~/Applications` or `/Applications`.
+2. Drop files or folders into the `Path Pad` panel, or launch it with paths:
+
+   ```bash
+   open -a ~/Applications/PathDropPad.app /path/to/file /path/to/folder
+   ```
+
+3. Switch to `Jot Spot` to write the note or prompt text that should travel with the paths.
+4. Use `[[1]]`, `[[2]]`, and similar reference codes in the draft to refer to collected paths.
+5. Choose a copy format, then use the clipboard button to copy the combined export.
+6. Use the Notes button to create an Apple Notes draft from the current paths and text.
+7. Use the clear buttons to remove individual paths, all paths, the draft text, or everything.
+
+The app persists the current path list and draft text between launches.
+
+## Finder launcher
+
+The included helper script opens the installed app with file or folder paths:
+
+```bash
+/Users/max/Documents/Code/path-drop/scripts/add-to-path-drop-pad /path/to/file /path/to/folder
+```
+
+It looks for the app in `/Applications/PathDropPad.app` first, then `~/Applications/PathDropPad.app`.
+
 ## Copy Formats
 
 `Copy As…` currently supports:
